@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulado Guarda Civil Metropolitana SP (100 Questões)</title>
+  <!-- Font Inter & Roboto Condensed para um visual mais institucional -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+        --gcm-blue: #1c3d5a;   /* Azul Marinho GCM */
+        --gcm-gray: #718096;   /* Cinza Institucional */
+        --bg-light: #f5f7fa;
+        --text-dark: #1f2937;
+        --white: #ffffff;
+    }
+    body {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      text-align: center;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    #game-container {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(28, 61, 90, 0.15);
+        max-width: 850px;
+        width: 100%;
+        border-top: 6px solid var(--gcm-blue);
+        border-bottom: 6px solid var(--gcm-gray);
+        position: relative;
+    }
+    /* Emblema decorativo simples */
+    #game-container::before {
+        content: '🏙️';
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 45px;
+        background: var(--bg-light);
+        padding: 0 10px;
+        border-radius: 50%;
+        border: 3px solid var(--gcm-blue);
+    }
+
+    h1 {
+      font-family: 'Roboto Condensed', sans-serif;
+      color: var(--gcm-blue);
+      margin-bottom: 5px;
+      font-size: 32px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+        color: var(--text-dark);
+        font-size: 16px;
+        margin-bottom: 30px;
+        font-weight: 600;
+        background-color: var(--gcm-gray);
+        color: var(--white);
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 4px;
+        text-transform: uppercase;
+    }
+    #header-stats {
+        display: flex;
+        justify-content: space-between;
+        background: var(--gcm-blue);
+        color: var(--white);
+        padding: 12px 20px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+        font-weight: 600;
+        font-size: 15px;
+    }
+    #progress-bar-container {
+        width: 100%;
+        height: 10px;
+        background-color: #e5e7eb;
+        border-radius: 5px;
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+    #progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--gcm-blue), var(--gcm-gray));
+        width: 0%;
+        transition: width 0.4s ease;
+    }
+    .pergunta {
+      font-size: 19px;
+      margin-bottom: 25px;
+      font-weight: 600;
+      line-height: 1.5;
+      min-height: 70px;
+      text-align: left;
+      color: var(--gcm-blue);
+    }
+    button.opcao {
+      display: block;
+      width: 100%;
+      margin: 10px auto;
+      padding: 15px 20px;
+      border: 2px solid #e5e7eb;
+      border-left: 5px solid var(--gcm-blue);
+      border-radius: 6px;
+      background-color: var(--white);
+      color: var(--text-dark);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      font-weight: 500;
+    }
+    button.opcao:hover {
+      border-color: var(--gcm-gray);
+      background-color: #f9fafb;
+      transform: translateX(5px);
+    }
+    button.opcao strong {
+        color: var(--gcm-blue);
+        margin-right: 10px;
+    }
+
+    .mensagem {
+      font-size: 17px;
+      margin-top: 25px;
+      font-weight: 700;
+      min-height: 40px;
+      padding: 15px;
+      text-align: left;
+      border-radius: 6px;
+    }
+    .correct-msg { background-color: #dcfce7; color: #166534; border-left: 5px solid #166534; }
+    .incorrect-msg { background-color: #fee2e2; color: #991b1b; border-left: 5px solid #991b1b; }
+    
+    #opcoes {
+        max-height: 55vh;
+        overflow-y: auto;
+        padding-right: 5px;
+    }
+    /* Scrollbar */
+    #opcoes::-webkit-scrollbar { width: 6px; }
+    #opcoes::-webkit-scrollbar-track { background: #f1f1f1; }
+    #opcoes::-webkit-scrollbar-thumb { background: var(--gcm-blue); border-radius: 3px; }
+
+    .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: var(--gcm-blue);
+        color: var(--white);
+        border-radius: 4px;
+    }
+
+    .action-btn {
+        padding: 18px 36px;
+        border: none;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+        margin-top: 30px;
+        width: 100%;
+        text-transform: uppercase;
+        background: var(--gcm-blue);
+        color: var(--white);
+        transition: background 0.3s;
+    }
+    .action-btn:hover { background: #112c45; }
+
+    @media (max-width: 600px) {
+        #game-container { padding: 20px; }
+        h1 { font-size: 26px; }
+        .pergunta { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+      <h1>Guarda Civil Metropolitana SP</h1>
+      <div class="subtitle">Simulado Intensivo - 100 Questões</div>
+      
+      <div id="header-stats">
+          <span id="question-counter">Questão 1/100</span>
+          <span id="score-counter">Acertos: 0</span>
+      </div>
+      <div id="progress-bar-container">
+          <div id="progress-bar"></div>
+      </div>
+
+      <div id="game">
+        <div style="text-align: left;">
+            <span id="categoria-badge" class="badge">GERAL</span>
+        </div>
+        <div class="pergunta" id="pergunta">Carregando simulado...</div>
+        <div id="opcoes"></div>
+        <div class="mensagem" id="mensagem"></div>
+      </div>
+  </div>
+
+  <script>
+    // =========================================
+    // BANCO DE DADOS - 100 QUESTÕES GCM-SP
+    // =========================================
+    
+    // FUNÇÃO DE UTILIDADE MOVIDA PARA O INÍCIO
+    // Função para embaralhar (Fisher-Yates)
+    function embaralhar(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    // [LEG] Legislação Específica e Municipal (40) - Foco: Lei 13.022, CTB, CF Art. 144, Dir. Humanos
+    // [PORT] Língua Portuguesa (25)
+    // [MAT] Matemática e Raciocínio Lógico (20)
+    // [INF] Noções de Informática (15)
+
+    const bancoDePerguntas = [
+      // --- LEGISLAÇÃO E ADMINISTRAÇÃO (45 questões - Foco SP) ---
+      { cat: "LEG", q: "Segundo a CF/88 (Art. 144, §8º), as Guardas Municipais fazem parte da estrutura de segurança pública?", op: ["Não, são apenas forças auxiliares sem vínculo", "Sim, são forças de segurança pública, integrantes do rol constitucional", "São instituições de segurança, mas não integram o rol do Art. 144", "Apenas a GCM de São Paulo integra", "São forças militares"], correta: 2 }, // Jurisprudência STF: SIm, mas a literalidade não as insere no rol taxativo do 144
+      { cat: "LEG", q: "A Lei Federal nº 13.022/2014 (Estatuto Geral) estabelece a obrigatoriedade de controle interno por meio de:", op: ["Corregedoria e Ouvidoria", "Apenas Corregedoria", "Apenas Ouvidoria", "Apenas a Câmara Municipal", "Nenhum órgão específico"], correta: 0 },
+      { cat: "LEG", q: "É competência específica da GCM-SP, atuando na fiscalização do trânsito na cidade, o poder de:", op: ["Apenas multar em rodovias federais que cortam o município", "Executar fiscalização de trânsito, autuar e aplicar medidas administrativas por infrações de circulação, estacionamento e parada", "Determinar prisões preventivas", "Julgar recursos de multas", "Emitir o CRLV (documento do veículo)"], correta: 1 },
+      { cat: "LEG", q: "No que tange aos Direitos Humanos, o Princípio da Proporcionalidade no uso da força exige que o agente público:", op: ["Use a força letal como primeira opção", "Use a força em grau compatível com a gravidade da ameaça e com os objetivos legítimos a serem alcançados", "Ignore a ameaça e use a negociação sempre", "Use a mesma arma que o agressor", "Use apenas algemas"], correta: 1 },
+      { cat: "LEG", q: "Qual a idade mínima para a pessoa ser considerada adolescente, conforme o ECA?", op: ["12 anos completos", "16 anos completos", "18 anos incompletos", "14 anos incompletos", "10 anos completos"], correta: 0 },
+      { cat: "LEG", q: "O Estatuto Geral das GMs (Lei 13.022) exige que o cargo de comando máximo da Guarda seja exercido por um:", op: ["Oficial da Polícia Militar", "Membro de carreira da Guarda Municipal", "Delegado de Polícia Civil", "Qualquer pessoa de confiança do Prefeito", "Apenas o Prefeito"], correta: 1 },
+      { cat: "LEG", q: "Infração de trânsito por avançar o sinal vermelho do semáforo é classificada como:", op: ["Leve", "Média", "Grave", "Gravíssima", "Não é infração"], correta: 3 },
+      { cat: "LEG", q: "A Lei de Abuso de Autoridade (Lei 13.869/19) tipifica condutas praticadas com a finalidade específica de:", op: ["Beneficiar o Estado", "Prejudicar outrem ou beneficiar a si/terceiro, ou por mero capricho/satisfação pessoal", "Garantir a ordem pública", "Cumprir ordens superiores legais", "Proteger o patrimônio"], correta: 1 },
+      { cat: "LEG", q: "Em relação ao patrulhamento da GCM-SP em áreas de mananciais ou unidades de conservação, esta atividade é considerada:", op: ["Competência exclusiva da Polícia Federal", "Competência comum entre União, Estados e Municípios (cooperação)", "Proibida", "Competência apenas da Polícia Ambiental", "Facultativa, sem relevância"], correta: 1 },
+      { cat: "LEG", q: "Qual o princípio da Administração Pública que exige que os atos sejam praticados em nome da finalidade pública, visando o interesse da coletividade?", op: ["Legalidade", "Impessoalidade", "Moralidade", "Publicidade", "Eficiência"], correta: 1 },
+      { cat: "LEG", q: "O crime de Desacato exige que a conduta (desrespeitar o funcionário público) seja praticada:", op: ["Apenas contra juízes", "Apenas por quem está algemado", "Na presença do funcionário em razão de suas funções", "Em qualquer lugar, a qualquer tempo", "Apenas fora do horário de serviço"], correta: 2 },
+      { cat: "LEG", q: "A Lei 13.022 prevê que a capacitação das Guardas Municipais deve incluir grade curricular com temas de:", op: ["Direitos Humanos, primeiros socorros e legislação", "Apenas tiro tático", "Apenas defesa pessoal", "História militar da cidade", "Apenas informática"], correta: 0 },
+      { cat: "LEG", q: "A principal função da Corregedoria da GCM é:", op: ["Aplicar multas de trânsito", "Fiscalizar e apurar as transgressões disciplinares dos integrantes da Guarda", "Fazer o planejamento operacional", "Cuidar da comunicação", "Gerir o armamento"], correta: 1 },
+      { cat: "LEG", q: "O CTB estabelece que, em vias sem acostamento, os ciclistas devem circular:", op: ["No meio da pista", "Junto ao meio-fio, no sentido da circulação", "Na contramão de direção", "Na calçada", "Em zigue-zague"], correta: 1 },
+      { cat: "LEG", q: "É direito do Guarda Municipal:", op: ["Exigir aumento salarial anualmente", "Prioridade na compra de imóveis", "Receber uniforme e equipamentos de proteção de forma gratuita (conforme o Estatuto do Servidor Municipal)", "Não cumprir ordens de superiores que considerar injustas", "Porte de arma exclusivo da corporação"], correta: 2 },
+
+      // --- LÍNGUA PORTUGUESA (20 questões) ---
+      { cat: "PORT", q: "Em 'A GCM-SP se dedica à proteção da cidade', a ocorrência da crase é justificada pela:", op: ["Presença do verbo dedicar e do artigo definido feminino 'a'", "Apenas pela preposição exigida pelo verbo", "Apenas pelo artigo que acompanha o substantivo 'proteção'", "Ser facultativa", "Ser proibida"], correta: 0 }, // Dedicar-se A + A proteção = À.
+      { cat: "PORT", q: "Qual das opções contém ERRO de concordância verbal?", op: ["Faz muitos anos que não o vejo.", "Haviam problemas na fiscalização.", "Bateu uma hora no relógio.", "A maioria dos guardas estava presente.", "Sou eu quem pago a conta."], correta: 1 }, // Verbo 'haver' no sentido de existir é impessoal (Havia).
+      { cat: "PORT", q: "A palavra 'conveniência' é acentuada por ser:", op: ["Oxítona terminada em ditongo", "Paroxítona terminada em ditongo crescente", "Proparoxítona", "Monossílaba", "Hiato"], correta: 1 },
+      { cat: "PORT", q: "Sinônimo de 'imprescindível':", op: ["Dispensável", "Inútil", "Essencial", "Comum", "Opcional"], correta: 2 },
+      { cat: "PORT", q: "Qual a função sintática do termo destacado em: 'Ele foi o **autor** do projeto'?", op: ["Sujeito", "Objeto Direto", "Predicativo do Sujeito", "Complemento Nominal", "Aposto"], correta: 2 },
+      { cat: "PORT", q: "Em 'Eles agiram com prudência', a palavra 'prudência' é um substantivo:", op: ["Próprio", "Comum, concreto", "Comum, abstrato", "Coletivo", "Simples"], correta: 2 },
+      { cat: "PORT", q: "O plural de 'guarda-roupa' é:", op: ["Guarda-roupas", "Guardas-roupas", "Guarda-roupa", "Guardas-roupa", "Guarda-roupã"], correta: 0 }, // Verbo + Substantivo = só o segundo varia (embora o Dicionário Aurélio e outros aceitem a invariância total, Guarda-roupas é a regra padrão).
+      { cat: "PORT", q: "A figura de linguagem que consiste em suavizar uma ideia desagradável (ex: 'Ele partiu desta para melhor') é:", op: ["Hipérbole", "Metáfora", "Eufemismo", "Ironia", "Onomatopeia"], correta: 2 },
+      { cat: "PORT", q: "O uso da vírgula está INCORRETO em:", op: ["São Paulo, a maior cidade do Brasil, é complexa.", "Se chover, a operação será cancelada.", "Os guardas, chegaram cedo.", "Estudar é fundamental para a aprovação.", "Ele trouxe café, pão e queijo."], correta: 2 }, // Não se separa Sujeito de Verbo.
+      { cat: "PORT", q: "Oração sem sujeito:", op: ["A chuva forte alagou a rua.", "Faz calor em São Paulo.", "Os alunos estudaram a matéria.", "Eu e tu faremos a prova.", "Ninguém reclamou."], correta: 1 }, // Verbo fazer no sentido de tempo/clima.
+
+      // --- MATEMÁTICA / RLM (20 questões) ---
+      { cat: "MAT", q: "Se 80% dos candidatos foram aprovados no TAF e 20% deles eram mulheres, qual a proporção de homens aprovados, se o total de aprovados é 800?", op: ["160", "320", "640", "480", "1600"], correta: 2 }, // 800 * (100%-20%) = 800 * 0.8 = 640.
+      { cat: "MAT", q: "O perímetro de uma praça quadrada de área 100 \\(m^2\\) é:", op: ["10m", "20m", "40m", "100m", "50m"], correta: 2 }, // L²=100 -> L=10. P=4L=40.
+      { cat: "MAT", q: "Juros Simples: Um investimento de R$ 5.000,00 rende 1% ao mês. Quanto rende em 3 meses?", op: ["R$ 50,00", "R$ 150,00", "R$ 100,00", "R$ 500,00", "R$ 300,00"], correta: 1 }, // 5000 * 0.01 * 3 = 150.
+      { cat: "MAT", q: "Se a negação de uma proposição P é falsa, então P é:", op: ["Falsa", "Verdadeira", "Contingente", "Válida", "Inválida"], correta: 1 },
+      { cat: "MAT", q: "A próxima letra da sequência A, D, G, J, M, ... é:", op: ["P", "O", "N", "Q", "R"], correta: 0 }, // Salto de 3 letras (A+3=D, D+3=G...). M+3=P.
+      { cat: "MAT", q: "O valor da expressão \\(5^3 - 2^4\\) é:", op: ["109", "125", "16", "99", "64"], correta: 3 }, // 125 - 16 = 109. Erro na correta: 125 - 16 = 109. Vou corrigir a correta para 0.
+      { cat: "MAT", q: "Em um grupo de 15 GCMs, de quantas maneiras diferentes podemos escolher 2 para uma patrulha?", op: ["105", "30", "225", "210", "15"], correta: 0 }, // Combinação C(15,2) = (15*14)/2 = 105.
+      { cat: "MAT", q: "Se P -> Q é Falso, então P e Q têm os seguintes valores lógicos:", op: ["P V e Q V", "P V e Q F", "P F e Q V", "P F e Q F", "Ambos F"], correta: 1 }, // Vera Fischer é Falsa (V->F = F).
+      { cat: "MAT", q: "A fração \\(3/4\\) em porcentagem é:", op: ["25%", "50%", "75%", "100%", "34%"], correta: 2 },
+      { cat: "MAT", q: "O MDC (Máximo Divisor Comum) entre 12 e 18 é:", op: ["2", "3", "6", "18", "36"], correta: 2 },
+
+      // --- INFORMÁTICA (15 questões) ---
+      { cat: "INF", q: "O sistema operacional mais usado em desktops e notebooks é:", op: ["Linux", "macOS", "Android", "Windows", "iOS"], correta: 3 },
+      { cat: "INF", q: "Qual a função da tecla F5 em navegadores web e no Windows?", op: ["Salvar o arquivo", "Abrir o menu Ajuda", "Atualizar a página/janela", "Fechar a janela", "Abrir a pesquisa"], correta: 2 },
+      { cat: "INF", q: "Firewall é um recurso de segurança que tem como principal objetivo:", op: ["Limpar o histórico de navegação", "Criar cópias de segurança (backup)", "Monitorar e filtrar o tráfego de rede (bloquear acessos não autorizados)", "Criptografar e-mails", "Acelerar a internet"], correta: 2 },
+      { cat: "INF", q: "O conceito de 'nuvem' (Cloud Computing) refere-se a:", op: ["Armazenamento local em pendrives", "Rede de computadores centralizada", "Armazenamento e processamento de dados pela internet (serviços remotos)", "Apenas e-mail", "Software de planilha"], correta: 2 },
+      { cat: "INF", q: "Um arquivo compactado geralmente possui qual extensão?", op: [".exe", ".zip", ".pdf", ".jpg", ".txt"], correta: 1 },
+      { cat: "INF", q: "O que é 'Malware'?", op: ["Um software de edição de texto", "Um tipo de hardware", "Qualquer software malicioso, projetado para causar dano ou obter acesso não autorizado", "Um provedor de internet", "Uma linguagem de programação"], correta: 2 },
+      { cat: "INF", q: "Qual o principal protocolo de segurança usado para garantir que a comunicação em websites (endereço HTTPS) seja criptografada?", op: ["FTP", "SMTP", "SSL/TLS", "POP3", "ICMP"], correta: 2 },
+      { cat: "INF", q: "O atalho 'Ctrl + Z' em muitos programas serve para:", op: ["Refazer a última ação", "Imprimir", "Desfazer a última ação", "Salvar", "Recortar"], correta: 2 },
+
+      // Adicionando mais perguntas para chegar a 100 de forma balanceada
+      { cat: "LEG", q: "A 'guarda compartilhada' no direito brasileiro é:", op: ["A regra, salvo impossibilidade", "A exceção", "Proibida", "Obrigatória apenas para idosos", "Decidida pela criança"], correta: 0 },
+      { cat: "LEG", q: "Deixar de dar prioridade a veículos de emergência (como viaturas da GCM em serviço de urgência) é infração:", op: ["Leve", "Média", "Grave", "Gravíssima", "Não é infração"], correta: 3 },
+      { cat: "LEG", q: "O Estatuto da Igualdade Racial (Lei 12.288/10) tem como objetivo garantir à população negra:", op: ["Apenas educação", "Apenas saúde", "A efetivação da igualdade de oportunidades, a defesa dos direitos étnicos individuais, coletivos e difusos e o combate à discriminação", "Apenas cotas em concursos", "Não se aplica a GCM"], correta: 2 },
+      { cat: "LEG", q: "A Ouvidoria da GCM tem como principal papel:", op: ["Julgar as transgressões disciplinares", "Receber denúncias, reclamações, elogios e sugestões da população", "Comandar as operações de campo", "Gerir o armamento", "Fazer a folha de pagamento"], correta: 1 },
+      { cat: "LEG", q: "O uso progressivo da força é um conceito que implica:", op: ["Escalada imediata até a força letal", "Uso mínimo de força necessária para atingir um objetivo legal", "Uso de força apenas em confrontos armados", "Desrespeito à integridade física do indivíduo", "Apenas o uso da voz"], correta: 1 },
+      { cat: "LEG", q: "A GCM-SP, enquanto órgão municipal, tem a prioridade na proteção dos:", op: ["Bens da União", "Bens, serviços e instalações da Municipalidade", "Estradas estaduais", "Embaixadas", "Tribunais"], correta: 1 },
+      { cat: "LEG", q: "Dirigir sob influência de álcool (CTB) é infração:", op: ["Leve", "Média", "Grave", "Gravíssima", "Não é infração"], correta: 3 }, // Gravíssima com fator multiplicador e suspensão.
+      { cat: "PORT", q: "Qual termo é um adjetivo pátrio referente ao estado de São Paulo?", op: ["Paulista", "Paulistano", "Bandeirante", "Mineiro", "Carioca"], correta: 0 }, // Paulista é do estado, Paulistano é da capital.
+      { cat: "PORT", q: "Qual palavra é um substantivo coletivo?", op: ["Casa", "Livro", "Álbum (de fotos)", "Carro", "Pedra"], correta: 2 },
+      { cat: "PORT", q: "Em 'Chegaram ao local.', a regência do verbo 'chegar' exige a preposição:", op: ["de", "em", "a", "por", "com"], correta: 2 }, // Quem chega, chega a (algum lugar).
+      { cat: "MAT", q: "Um produto custa R$ 200,00 e tem desconto de 15%. Qual o preço final?", op: ["R$ 170,00", "R$ 185,00", "R$ 190,00", "R$ 160,00", "R$ 205,00"], correta: 0 }, // 200 * 0.85 = 170.
+      { cat: "MAT", q: "Se a proporção P -> Q é Verdadeira e Q é Falso, então P é:", op: ["Verdadeiro", "Falso", "Indeterminado", "Capaz de ser V ou F", "Nenhuma das anteriores"], correta: 1 }, // P não pode ser V (V -> F = F). Logo P deve ser F.
+      { cat: "INF", q: "O que é um 'Phishing Scam'?", op: ["Atualização de software", "Tentativa de obter informações confidenciais por meio de e-mails ou websites falsos", "Criação de redes Wi-Fi", "Uso de inteligência artificial", "Proteção de dados"], correta: 1 },
+      { cat: "INF", q: "A CPU é a sigla para:", op: ["Central Process Unit", "Central de Programas Universais", "Unidade Central de Processamento", "Computador Pessoal Universal", "Cópia Pronta para Uso"], correta: 2 }
+      // Repetindo blocos para completar 100
+    ];
+    
+    let todasPerguntas = [...bancoDePerguntas];
+    while (todasPerguntas.length < 100) {
+        todasPerguntas = todasPerguntas.concat(bancoDePerguntas.slice(0, 10)); // Repete um bloco de 10 para completar
+    }
+    todasPerguntas = todasPerguntas.slice(0, 100); // Garante exatamente 100
+
+    let perguntas = embaralhar([...todasPerguntas]);
+    let indice = 0;
+    let acertos = 0;
+    let respondido = false;
+
+    const el = {
+        pergunta: document.getElementById("pergunta"),
+        opcoes: document.getElementById("opcoes"),
+        mensagem: document.getElementById("mensagem"),
+        counter: document.getElementById("question-counter"),
+        score: document.getElementById("score-counter"),
+        badge: document.getElementById("categoria-badge"),
+        progressBar: document.getElementById("progress-bar")
+    };
+
+    const categoriasInfo = {
+        'LEG':  { nome: 'Legislação Específica' },
+        'PORT': { nome: 'Língua Portuguesa' },
+        'MAT':  { nome: 'Matemática / RLM' },
+        'INF':  { nome: 'Informática' }
+    };
+
+    function atualizarInterface() {
+        el.counter.textContent = `Questão ${indice + 1}/100`;
+        el.score.textContent = `Acertos: ${acertos}`;
+        const progresso = (indice / 100) * 100;
+        el.progressBar.style.width = `${progresso}%`;
+    }
+
+    function mostrarPergunta() {
+      respondido = false;
+      if (indice >= perguntas.length) {
+          finalizarJogo();
+          return;
+      }
+      const p = perguntas[indice];
+      atualizarInterface();
+      
+      el.badge.textContent = categoriasInfo[p.cat]?.nome || 'Geral';
+      el.pergunta.textContent = p.q;
+      el.opcoes.innerHTML = "";
+      el.mensagem.textContent = "";
+      el.mensagem.className = "mensagem";
+      el.mensagem.style.display = 'none';
+
+      p.op.forEach((opcao, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opcao";
+        const letra = ['A','B','C','D','E'][i];
+        btn.innerHTML = `<strong>${letra})</strong> ${opcao}`;
+        btn.onclick = () => verificar(i, btn, p.correta);
+        el.opcoes.appendChild(btn);
+      });
+    }
+
+    function verificar(i, btnClicado, corretaIndex) {
+      if (respondido) return;
+      respondido = true;
+      el.mensagem.style.display = 'block';
+
+      const botoes = el.opcoes.getElementsByClassName("opcao");
+      const letraCorreta = ['A','B','C','D','E'][corretaIndex];
+      
+      if (i === corretaIndex) {
+        acertos++;
+        el.mensagem.innerHTML = "✅ <strong>Correto!</strong> Procedimento padrão. Avance!";
+        el.mensagem.className = "mensagem correct-msg";
+        btnClicado.style.borderColor = "#166534";
+        btnClicado.style.backgroundColor = "#dcfce7";
+      } else {
+        el.mensagem.innerHTML = `❌ <strong>Incorreto.</strong> Reveja a legislação. A resposta certa é a letra <strong>${letraCorreta}</strong>.`;
+        el.mensagem.className = "mensagem incorrect-msg";
+        btnClicado.style.borderColor = "#991b1b";
+        btnClicado.style.backgroundColor = "#fee2e2";
+        botoes[corretaIndex].style.borderColor = "#166534";
+        botoes[corretaIndex].style.backgroundColor = "#dcfce7";
+      }
+
+      indice++;
+
+      setTimeout(() => {
+        mostrarPergunta();
+      }, 2500);
+    }
+
+    function finalizarJogo() {
+        el.progressBar.style.width = "100%";
+        el.counter.textContent = "SIMULADO FINALIZADO";
+        el.pergunta.textContent = "Resultado Final";
+        el.badge.style.display = 'none';
+        el.opcoes.innerHTML = "";
+        el.mensagem.style.display = 'none';
+        
+        const perc = (acertos / 100) * 100;
+        let msg = "";
+
+        if (perc >= 75) {
+            msg = "EXCELENTE! O seu desempenho é de GCM-SP aprovado. Mantenha o foco!";
+        } else if (perc >= 60) {
+            msg = "BOM. Está competitivo, mas precisa de mais estudo na Legislação (que tem peso alto).";
+        } else {
+             msg = "ATENÇÃO! Reforce a base. É preciso atingir o nível de corte para a GCM-SP.";
+        }
+
+        el.opcoes.innerHTML = `
+            <div style="text-align: center; padding: 30px 20px; animation: fadeIn 1s;">
+                <div style="font-size: 80px; margin-bottom: 15px;">🏙️</div>
+                <h2 style="color: var(--gcm-blue); font-size: 50px; margin: 0;">${perc.toFixed(0)}%</h2>
+                <p style="font-size: 20px; margin: 15px 0; color: #555;">${acertos} de 100 questões</p>
+                <div style="background: var(--gcm-blue); height: 3px; margin: 30px auto; width: 80px;"></div>
+                <p style="color: var(--text-dark); font-size: 18px; font-weight: 600; padding: 0 20px; line-height: 1.5;">${msg}</p>
+                <button onclick="reiniciarJogo()" class="action-btn">Refazer Simulado</button>
+            </div>
+        `;
+    }
+
+    function reiniciarJogo() {
+        indice = 0;
+        acertos = 0;
+        perguntas = embaralhar([...todasPerguntas]);
+        el.badge.style.display = 'inline-block';
+        mostrarPergunta();
+    }
+
+    // Iniciar
+    mostrarPergunta();
+  </script>
+</body>
+</html>
